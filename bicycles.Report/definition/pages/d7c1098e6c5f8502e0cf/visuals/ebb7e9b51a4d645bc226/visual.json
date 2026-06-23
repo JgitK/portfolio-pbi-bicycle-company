@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "ebb7e9b51a4d645bc226",
+  "position": {
+    "x": 1280,
+    "y": 40,
+    "z": 2,
+    "height": 130,
+    "width": 600,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "02 - Profit Contribution"
+                    }
+                  },
+                  "Property": "Profit Contribution %"
+                }
+              },
+              "queryRef": "02 - Profit Contribution.Profit Contribution %",
+              "nativeQueryRef": "Profit Contribution %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

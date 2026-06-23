@@ -1,0 +1,6 @@
+"promo_id","promo_type","discount_pct","promo_description"
+0,"Full Price",0,"No promotion applied"
+1,"Seasonal Sale",0.12,"Spring/summer clearance or holiday sale"
+2,"Bundle Deal",0.08,"Bike + accessories package discount"
+3,"Clearance",0.2,"End-of-model-year or overstock clearance"
+4,"Loyalty",0.05,"Returning customer or membership discount"

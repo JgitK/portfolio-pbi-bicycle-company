@@ -1,0 +1,30 @@
+table '02 - Profit Contribution'
+	lineageTag: 391e2ad6-95d7-4be7-826c-bc365d06a390
+
+	measure 'Profit Contribution %' = DIVIDE([Total Profit], CALCULATE([Total Profit], REMOVEFILTERS(dim_product[category])))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: eabff7a6-86d7-4a3b-a2cc-c751cbf67ccb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Selling Price' = DIVIDE([Total Revenue], [Total Units], 0)
+		formatString: \$#,##0.00
+		lineageTag: b18b9cb1-1a3a-4097-8b52-9ececcf376b3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Value
+		formatString: 0
+		lineageTag: 0c2cbdf0-b03d-477c-a868-4c5af8df072e
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '02 - Profit Contribution' = calculated
+		mode: import
+		source = {BLANK()}
+
+	annotation PBI_Id = 20bf64e6a1cd4bcabfe9bc411d5d2397
+

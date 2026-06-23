@@ -1,0 +1,99 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "b6f8bf22033b07b0510e",
+  "position": {
+    "x": 960,
+    "y": 190,
+    "z": 4,
+    "height": 420,
+    "width": 920,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_product"
+                    }
+                  },
+                  "Property": "subcategory"
+                }
+              },
+              "queryRef": "dim_product.subcategory",
+              "nativeQueryRef": "subcategory",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "01 - Overview"
+                    }
+                  },
+                  "Property": "Monthly Profit Avg"
+                }
+              },
+              "queryRef": "01 - Overview.Monthly Profit Avg",
+              "nativeQueryRef": "Monthly Profit Avg"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "01 - Overview"
+                    }
+                  },
+                  "Property": "Monthly Profit StdDev"
+                }
+              },
+              "queryRef": "01 - Overview.Monthly Profit StdDev",
+              "nativeQueryRef": "Monthly Profit StdDev"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "01 - Overview"
+                    }
+                  },
+                  "Property": "Coefficient of Variation"
+                }
+              },
+              "queryRef": "01 - Overview.Coefficient of Variation",
+              "nativeQueryRef": "Coefficient of Variation"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "01 - Overview"
+                  }
+                },
+                "Property": "Coefficient of Variation"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

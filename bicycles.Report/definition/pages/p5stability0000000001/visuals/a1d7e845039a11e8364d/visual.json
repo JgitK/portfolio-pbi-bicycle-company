@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "a1d7e845039a11e8364d",
+  "position": {
+    "x": 960,
+    "y": 630,
+    "z": 6,
+    "height": 440,
+    "width": 920,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_product"
+                    }
+                  },
+                  "Property": "subcategory"
+                }
+              },
+              "queryRef": "dim_product.subcategory",
+              "nativeQueryRef": "subcategory",
+              "active": true
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "01 - Overview"
+                    }
+                  },
+                  "Property": "Monthly Profit Avg"
+                }
+              },
+              "queryRef": "01 - Overview.Monthly Profit Avg",
+              "nativeQueryRef": "Monthly Profit Avg"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "01 - Overview"
+                    }
+                  },
+                  "Property": "Coefficient of Variation"
+                }
+              },
+              "queryRef": "01 - Overview.Coefficient of Variation",
+              "nativeQueryRef": "Coefficient of Variation"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

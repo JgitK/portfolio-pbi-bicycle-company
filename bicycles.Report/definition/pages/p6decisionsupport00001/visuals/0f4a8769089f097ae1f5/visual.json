@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "0f4a8769089f097ae1f5",
+  "position": {
+    "x": 40,
+    "y": 40,
+    "z": 0,
+    "height": 560,
+    "width": 1840,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_product"
+                    }
+                  },
+                  "Property": "subcategory"
+                }
+              },
+              "queryRef": "dim_product.subcategory",
+              "nativeQueryRef": "subcategory",
+              "active": true
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "01 - Overview"
+                    }
+                  },
+                  "Property": "Net Profit"
+                }
+              },
+              "queryRef": "01 - Overview.Net Profit",
+              "nativeQueryRef": "Net Profit"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "01 - Overview"
+                    }
+                  },
+                  "Property": "Profit YoY %"
+                }
+              },
+              "queryRef": "01 - Overview.Profit YoY %",
+              "nativeQueryRef": "Profit YoY %"
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "01 - Overview"
+                    }
+                  },
+                  "Property": "Avg Daily Units"
+                }
+              },
+              "queryRef": "01 - Overview.Avg Daily Units",
+              "nativeQueryRef": "Avg Daily Units"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

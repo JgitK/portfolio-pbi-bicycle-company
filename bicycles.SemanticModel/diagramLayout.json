@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "fact_daily_sales",
+          "nodeLineageTag": "ae731765-6ad8-40e6-9a1e-5b26cf24ca85",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 671.971859,
+            "y": 92.116537000000008
+          },
+          "nodeIndex": "dim_product",
+          "nodeLineageTag": "f39244a3-0b3d-4628-9a53-5ce1f4027520",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 919.31931800000007,
+            "y": 565.524251
+          },
+          "nodeIndex": "01 - Overview",
+          "nodeLineageTag": "485227c0-ae80-48a6-8b07-a6dc6cf60b71",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1190.918391,
+            "y": 560.2095680000001
+          },
+          "nodeIndex": "02 - Profit Contribution",
+          "nodeLineageTag": "391e2ad6-95d7-4be7-826c-bc365d06a390",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 660.00033099999985,
+            "y": 364.53600400000005
+          },
+          "nodeIndex": "dim_customer_segment",
+          "nodeLineageTag": "aafb1a7a-99a0-44ad-b3d1-3a1d9158cdaf",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1156.5876509999998,
+            "y": 95.659659
+          },
+          "nodeIndex": "dim_promotion",
+          "nodeLineageTag": "901d2bfb-c123-49a9-ad5f-bc692f18f8c9",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 305.68813099999966,
+            "y": 561.98112900000024
+          },
+          "nodeIndex": "dimDate",
+          "nodeLineageTag": "09ad1165-cf5d-4c4c-9637-e94ac7c0f013",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 56.447393005377734,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

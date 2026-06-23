@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dim_customer_segment","dim_promotion","dim_product","fact_daily_sales"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table DateTableTemplate_de0caf83-8962-4d74-adef-8c4cd4adcf31
+ref table '01 - Overview'
+ref table '02 - Profit Contribution'
+ref table dim_customer_segment
+ref table dim_promotion
+ref table fact_daily_sales
+ref table dim_product
+ref table dimDate
+ref table LocalDateTable_8b8e6d09-ad6e-40aa-b256-fc943ee34060
+ref table LocalDateTable_d4a95321-909a-4a3d-a4c1-d071452bc4c5
+
+ref cultureInfo en-US
+

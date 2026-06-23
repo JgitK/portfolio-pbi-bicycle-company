@@ -1,0 +1,26 @@
+relationship AutoDetected_fdb46947-4c0e-4a81-91b4-9dfde698c4fc
+	fromColumn: fact_daily_sales.segment_id
+	toColumn: dim_customer_segment.segment_id
+
+relationship AutoDetected_e74efaa3-fa13-4c6c-bd06-72938036b25f
+	fromColumn: fact_daily_sales.promo_id
+	toColumn: dim_promotion.promo_id
+
+relationship AutoDetected_e069acd8-8c56-44b7-a81b-fd83ae21ecec
+	fromColumn: fact_daily_sales.product_id
+	toColumn: dim_product.product_id
+
+relationship f0022e46-49b6-41be-ad5e-e1b6b249a278
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dimDate.Date
+	toColumn: LocalDateTable_8b8e6d09-ad6e-40aa-b256-fc943ee34060.Date
+
+relationship be73cffb-52d2-4e44-aad9-250fa3a5db65
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dimDate.EOMonth
+	toColumn: LocalDateTable_d4a95321-909a-4a3d-a4c1-d071452bc4c5.Date
+
+relationship 86565a16-0297-c9e9-b182-25e6143d0861
+	fromColumn: fact_daily_sales.date
+	toColumn: dimDate.Date
+

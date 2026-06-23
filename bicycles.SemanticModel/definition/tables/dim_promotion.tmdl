@@ -1,0 +1,52 @@
+table dim_promotion
+	lineageTag: 901d2bfb-c123-49a9-ad5f-bc692f18f8c9
+
+	column promo_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c60d0c0-b356-4b91-b320-2752a393a165
+		summarizeBy: none
+		sourceColumn: promo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column promo_type
+		dataType: string
+		lineageTag: b6c6a56c-7a53-45a9-9e41-c81c9e791bbd
+		summarizeBy: none
+		sourceColumn: promo_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount_pct
+		dataType: double
+		lineageTag: 4d374835-5eeb-49f6-9c2f-a966c0c00dfd
+		summarizeBy: none
+		sourceColumn: discount_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column promo_description
+		dataType: string
+		lineageTag: 23d746ba-9f0a-4a0b-b0a0-b8af14b5b868
+		summarizeBy: none
+		sourceColumn: promo_description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_promotion = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\John Kent\OneDrive\Documents\Projects\portfolio-pbi\bicycle-company\data-model\dim_promotion.csv"),[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"promo_id", Int64.Type}, {"promo_type", type text}, {"discount_pct", type number}, {"promo_description", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

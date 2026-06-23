@@ -1,0 +1,82 @@
+table dim_product
+	lineageTag: f39244a3-0b3d-4628-9a53-5ce1f4027520
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b2d6732-df4f-4ac6-b22c-0e8a07c9cfab
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: cdd5b911-cc3a-4c04-9c54-24b84f4afa0d
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column subcategory
+		dataType: string
+		lineageTag: 00683362-3783-45a7-a42f-bd4fe9eb01bd
+		summarizeBy: none
+		sourceColumn: subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column tier
+		dataType: string
+		lineageTag: 57206e8a-7b0d-4bf1-8793-81478c82e307
+		summarizeBy: none
+		sourceColumn: tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand
+		dataType: string
+		lineageTag: 1e4579b7-a9c9-4bdd-9f4a-f2d89ff6af8d
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier
+		dataType: string
+		lineageTag: 9feb8f29-b8a9-4e00-9714-9818b6409e46
+		summarizeBy: none
+		sourceColumn: supplier
+
+		annotation SummarizationSetBy = Automatic
+
+	column frame_material
+		dataType: string
+		lineageTag: ed19e2ab-1020-4dce-86e8-4254357f5c3c
+		summarizeBy: none
+		sourceColumn: frame_material
+
+		annotation SummarizationSetBy = Automatic
+
+	column groupset
+		dataType: string
+		lineageTag: b305232a-58f2-464f-8fb1-dd755817dd81
+		summarizeBy: none
+		sourceColumn: groupset
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\John Kent\OneDrive\Documents\Projects\portfolio-pbi\bicycle-company\data-model\dim_product.csv"),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"product_id", Int64.Type}, {"category", type text}, {"subcategory", type text}, {"tier", type text}, {"brand", type text}, {"supplier", type text}, {"frame_material", type text}, {"groupset", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

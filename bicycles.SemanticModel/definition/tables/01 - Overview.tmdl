@@ -1,0 +1,179 @@
+table '01 - Overview'
+	lineageTag: 485227c0-ae80-48a6-8b07-a6dc6cf60b71
+
+	measure 'Total Revenue' = sum(fact_daily_sales[total_revenue])
+		formatString: \$#,##0;(\$#,##0)
+		lineageTag: 72aabd9e-6d31-4f87-b25d-bbf145759487
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Profit' = sum(fact_daily_sales[absolute_profit])
+		formatString: \$#,##0;(\$#,##0)
+		lineageTag: 6dff4afb-5482-4f89-9251-1e6ddfef0f06
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Overall Margin' = DIVIDE([Total Profit], [Total Revenue], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 1a820491-864b-4ca6-bfa8-614e46623f0a
+
+	measure 'Total Units' = SUM(fact_daily_sales[units_sold])
+		formatString: 0
+		lineageTag: 6bfd8274-45fb-4be6-be12-b6a6b8de9363
+
+	/// Duplicate measure for hollow marker effect. Layer over main series with white color and smaller markers to create the hollow effect.
+	measure 'Total Profit - Marker Overlay' = [Total Profit]
+		formatString: \$#,##0;(\$#,##0)
+		displayFolder: Chart Overlays
+		lineageTag: fda2ceaf-c0a6-434d-93b6-4cc95362dd40
+
+	measure 'Net Profit' = SUM(fact_daily_sales[net_profit])
+		formatString: \$#,##0;(\$#,##0)
+		lineageTag: fbd59257-e9d9-4c94-94b3-5e5a17720619
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Cost' = SUM(fact_daily_sales[total_cost])
+		formatString: \$#,##0;(\$#,##0)
+		displayFolder: Core metrics
+		lineageTag: b544fdc9-4b9b-4b87-8d8d-1789d980176b
+
+	measure 'Gross Profit' = SUM(fact_daily_sales[absolute_profit])
+		formatString: \$#,##0;(\$#,##0)
+		displayFolder: Core metrics
+		lineageTag: bb204a4c-3720-45ce-825a-777383cc14dc
+
+	measure 'Overall Margin %' = DIVIDE([Overall Margin], 1, 0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Core metrics
+		lineageTag: 532296c7-9f09-48e6-88ae-c63d5eabf185
+
+	measure 'Avg Cost Price' = DIVIDE([Total Cost], [Total Units], 0)
+		formatString: \$#,##0.00
+		displayFolder: Core metrics
+		lineageTag: 74cf5031-97df-4c1f-af3b-866effb41542
+
+	measure 'Return Count' = COUNTROWS(FILTER(fact_daily_sales, fact_daily_sales[is_return] = TRUE))
+		formatString: #,##0
+		displayFolder: Returns
+		lineageTag: e822d035-d020-42fa-a2f8-6a4aae0566e7
+
+	measure 'Total Transactions' = COUNTROWS(fact_daily_sales)
+		formatString: #,##0
+		displayFolder: Returns
+		lineageTag: ec345e63-5e99-4b19-a723-f99885ebe036
+
+	measure 'Return Rate' = DIVIDE([Return Count], [Total Transactions], 0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Returns
+		lineageTag: 9f62c02e-ec30-4e96-864d-059d5e050023
+
+	measure 'Return Profit Loss' = CALCULATE(SUM(fact_daily_sales[absolute_profit]), fact_daily_sales[is_return] = TRUE)
+		formatString: \$#,##0;(\$#,##0)
+		displayFolder: Returns
+		lineageTag: 5f557968-5506-49a9-8420-1f4b199bb41c
+
+	measure 'Profit Contribution % (All)' = DIVIDE([Net Profit], CALCULATE([Net Profit], REMOVEFILTERS(dim_product)), 0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Profit contribution
+		lineageTag: 4bc62468-6d04-405e-84c4-7d73a3cd25be
+
+	measure 'Profit Contribution % (Category Only)' = DIVIDE([Net Profit], CALCULATE([Net Profit], REMOVEFILTERS(dim_product[category])), 0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Profit contribution
+		lineageTag: 5b2bb5f6-f8ba-4924-9fd4-c75c191741a8
+
+	measure 'Net Profit Prior Year' = CALCULATE([Net Profit], SAMEPERIODLASTYEAR(dimDate[Date]))
+		formatString: \$#,##0;(\$#,##0)
+		displayFolder: Year-over-year
+		lineageTag: 703bc1e3-5ef7-4cfd-ae47-c8f875054a74
+
+	measure 'Revenue Prior Year' = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(dimDate[Date]))
+		formatString: \$#,##0;(\$#,##0)
+		displayFolder: Year-over-year
+		lineageTag: 84ed3cc2-86da-4678-bcb8-a1e35c580043
+
+	measure 'Units Prior Year' = CALCULATE([Total Units], SAMEPERIODLASTYEAR(dimDate[Date]))
+		formatString: #,##0
+		displayFolder: Year-over-year
+		lineageTag: aa071d3e-ab29-43fc-b7e7-b4b34b360337
+
+	measure 'Profit YoY Change' = [Net Profit] - [Net Profit Prior Year]
+		formatString: \$#,##0;(\$#,##0)
+		displayFolder: Year-over-year
+		lineageTag: 730b2628-0de3-4c46-9548-a4d10e3ff91f
+
+	measure 'Profit YoY %' = DIVIDE([Profit YoY Change], [Net Profit Prior Year], 0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Year-over-year
+		lineageTag: c456e2c3-f365-4498-b914-bf1c94dcae72
+
+	measure 'Revenue YoY %' = DIVIDE([Total Revenue] - [Revenue Prior Year], [Revenue Prior Year], 0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Year-over-year
+		lineageTag: e6d9f71d-acc8-4a2c-890e-35566728b095
+
+	measure 'Days in Period' = DISTINCTCOUNT(fact_daily_sales[date])
+		displayFolder: Velocity & operations
+		lineageTag: 928e535a-87af-4572-baf9-89f4af0e625f
+
+	measure 'Avg Daily Units' = DIVIDE([Total Units], [Days in Period], 0)
+		formatString: #,##0.0
+		displayFolder: Velocity & operations
+		lineageTag: 1d703abc-00c7-4f99-a796-269e1723f174
+
+	measure 'Avg Daily Profit' = DIVIDE([Net Profit], [Days in Period], 0)
+		formatString: \$#,##0;(\$#,##0)
+		displayFolder: Velocity & operations
+		lineageTag: 85903d89-d38e-469a-9267-482af0a77963
+
+	measure 'Full Price Margin' = CALCULATE(AVERAGE(fact_daily_sales[margin_percent]), fact_daily_sales[promo_id] = 0, fact_daily_sales[margin_percent] > 0)
+		formatString: 0.0"%"
+		displayFolder: Promo analysis
+		lineageTag: 72a7f8b0-c8c7-4684-b015-7015a1734d6a
+
+	measure 'Promo Margin' = CALCULATE(AVERAGE(fact_daily_sales[margin_percent]), fact_daily_sales[promo_id] > 0, fact_daily_sales[margin_percent] > 0)
+		formatString: 0.0"%"
+		displayFolder: Promo analysis
+		lineageTag: 00d679fe-e978-420f-959c-b4aa99c7ff90
+
+	measure 'Margin Erosion' = [Full Price Margin] - [Promo Margin]
+		formatString: 0.0"%"
+		displayFolder: Promo analysis
+		lineageTag: 70dea900-6961-4b27-b58e-5a21616a5c82
+
+	measure 'Promo Rate' = DIVIDE(CALCULATE(COUNTROWS(fact_daily_sales), fact_daily_sales[promo_id] > 0), COUNTROWS(fact_daily_sales), 0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Promo analysis
+		lineageTag: 20c111b1-97d8-4fb8-a71c-33a8f30007b8
+
+	measure 'Monthly Profit Avg' = AVERAGEX(VALUES(dimDate[month]), CALCULATE([Net Profit]))
+		formatString: \$#,##0;(\$#,##0)
+		displayFolder: Stability (advanced)
+		lineageTag: 482cfe19-a1d4-4452-92bf-a63f51711887
+
+	measure 'Monthly Profit StdDev' = VAR MonthlyProfits = ADDCOLUMNS(VALUES(dimDate[month]), "@MonthProfit", CALCULATE([Net Profit])) VAR AvgProfit = AVERAGEX(MonthlyProfits, [@MonthProfit]) RETURN SQRTX(AVERAGEX(MonthlyProfits, ([@MonthProfit] - AvgProfit) ^ 2))
+		formatString: \$#,##0;(\$#,##0)
+		displayFolder: Stability (advanced)
+		lineageTag: 344e1a87-d52b-496d-a2a9-603a6c990ea8
+
+	measure 'Coefficient of Variation' = DIVIDE([Monthly Profit StdDev], [Monthly Profit Avg], 0)
+		formatString: 0.00
+		displayFolder: Stability (advanced)
+		lineageTag: ad2c88b2-fcc5-4310-9920-1186d7a49585
+
+	column Value
+		formatString: 0
+		lineageTag: bd5b4243-bf66-49e6-b44e-af22900415e0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '01 - Overview' = calculated
+		mode: import
+		source = {BLANK()}
+
+	annotation PBI_Id = cd9632da684a4cd08ddf49d8f9ac6ab9
+

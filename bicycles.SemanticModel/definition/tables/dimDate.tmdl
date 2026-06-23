@@ -1,0 +1,168 @@
+table dimDate
+	lineageTag: 09ad1165-cf5d-4c4c-9637-e94ac7c0f013
+	dataCategory: Time
+
+	column Date
+		isUnique
+		formatString: General Date
+		lineageTag: 1857b6ea-2e87-4ccf-82f9-8edead106b22
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: f0022e46-49b6-41be-ad5e-e1b6b249a278
+			defaultHierarchy: LocalDateTable_8b8e6d09-ad6e-40aa-b256-fc943ee34060.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		isHidden
+		lineageTag: 1b402729-1d37-4457-9898-6dcadbf83577
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [date_key]
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		formatString: 0
+		lineageTag: 21dfc53b-63b3-4958-af67-d4de4afd107c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		formatString: 0
+		lineageTag: 656980a1-955e-487b-bbdd-d6d8364134d9
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		formatString: 0
+		lineageTag: 7a0d8fad-e2f5-4aea-a12a-acc94d0a950c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		lineageTag: 1cbbb9aa-0122-42ae-8863-381748160aca
+		summarizeBy: none
+		sortByColumn: month
+		isNameInferred
+		sourceColumn: [month_name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column week
+		formatString: 0
+		lineageTag: 10a5b185-c0ce-4282-bc15-7f8632ec353a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [week]
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		lineageTag: 702d615d-4ff9-4255-9215-e463d6c0d5a3
+		summarizeBy: none
+		sortByColumn: day_of_week_num
+		isNameInferred
+		sourceColumn: [day_of_week]
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week_num
+		formatString: 0
+		lineageTag: 7c3e1a90-4d22-4f88-9a1b-0d6f5a2e1b44
+		summarizeBy: none
+		isHidden
+		isNameInferred
+		sourceColumn: [day_of_week_num]
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_month
+		formatString: 0
+		lineageTag: da3a8d7f-66a6-4e46-b4d5-65f4a8129c6b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [day_of_month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 588d5642-e9da-4bfd-8794-11c44acf4806
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [is_weekend]
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year
+		formatString: 0
+		lineageTag: 03eff6ce-e8aa-4961-b80b-b60aa7cea8df
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [fiscal_year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_quarter
+		formatString: 0
+		lineageTag: 77a592d9-042b-42a1-8779-96971a0b29c3
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [fiscal_quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column EOMonth
+		formatString: General Date
+		lineageTag: 789da280-bd79-47dc-a536-2c87084eee89
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [EOMonth]
+
+		variation Variation
+			isDefault
+			relationship: be73cffb-52d2-4e44-aad9-250fa3a5db65
+			defaultHierarchy: LocalDateTable_d4a95321-909a-4a3d-a4c1-d071452bc4c5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dimDate = calculated
+		mode: import
+		source =
+				
+				VAR _base =
+				    ADDCOLUMNS(
+				        CALENDAR( DATE(2023, 1, 1), DATE(2025, 12, 31) ),
+				        "date_key",       FORMAT( [Date], "YYYYMMDD" ),
+				        "year",           YEAR( [Date] ),
+				        "quarter",        QUARTER( [Date] ),
+				        "month",          MONTH( [Date] ),
+				        "month_name",     FORMAT( [Date], "MMMM" ),
+				        "week",           WEEKNUM( [Date], 2 ),
+				        "day_of_week",    FORMAT( [Date], "DDDD" ),
+				        "day_of_week_num", WEEKDAY( [Date], 2 ),
+				        "day_of_month",   DAY( [Date] ),
+				        "is_weekend",     IF( WEEKDAY( [Date], 2 ) >= 6, TRUE(), FALSE() ),
+				        "fiscal_year",    IF( MONTH( [Date] ) >= 7, YEAR( [Date] ) + 1, YEAR( [Date] ) ),
+				        "fiscal_quarter", MOD( QUARTER( [Date] ) + 1, 4 ) + 1,
+				        "EOMonth",        EOMONTH( [Date], 0 )
+				    )
+				RETURN
+				    _base
+
+	annotation PBI_Id = dc091f7e18bf4c1888aab7569cc69cdb
+

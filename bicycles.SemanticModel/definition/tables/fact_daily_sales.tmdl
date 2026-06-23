@@ -1,0 +1,176 @@
+table fact_daily_sales
+	lineageTag: 81b8d109-7333-4805-b05f-77cd18812e6c
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: ad0d967d-dd51-46c9-8571-035a5c7f2960
+		summarizeBy: sum
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9a176691-1679-44d8-8ae9-adb204d29a6e
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 93bcb1ff-259a-468b-ac5f-13a275fda5c2
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 5cac172c-2abf-47f7-9349-2a063538f7e9
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column subcategory
+		dataType: string
+		lineageTag: 10ac709e-904e-40ee-93d9-7ea70ff7c87c
+		summarizeBy: none
+		sourceColumn: subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column tier
+		dataType: string
+		lineageTag: a0eec62c-7050-4bdb-9cab-181cc8ce2be0
+		summarizeBy: none
+		sourceColumn: tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 85090b77-81a3-4a0d-9050-473a7ae31d2f
+		summarizeBy: none
+		sourceColumn: segment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column promo_id
+		dataType: int64
+		formatString: 0
+		lineageTag: e40f7c26-243a-4cb8-a01d-fe07b178ba21
+		summarizeBy: none
+		sourceColumn: promo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column units_sold
+		dataType: int64
+		formatString: 0
+		lineageTag: d60b1f06-e380-46cd-b9ea-4839b1ca4f15
+		summarizeBy: sum
+		sourceColumn: units_sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_selling_price
+		dataType: double
+		lineageTag: 622180e5-c46d-427f-aeae-2b3d938d9a16
+		summarizeBy: sum
+		sourceColumn: avg_selling_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_cost_price
+		dataType: double
+		lineageTag: b36cbed7-1514-4990-a700-b1d9151651a2
+		summarizeBy: sum
+		sourceColumn: avg_cost_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_revenue
+		dataType: double
+		lineageTag: 9cd47082-d8ec-4dd8-894c-1df1a0ab015c
+		summarizeBy: sum
+		sourceColumn: total_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_cost
+		dataType: double
+		lineageTag: 83233514-96b5-48d3-86c5-d1c78b496d49
+		summarizeBy: sum
+		sourceColumn: total_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column absolute_profit
+		dataType: double
+		lineageTag: bdec9dbf-26c8-44e2-a244-de82d2efc8af
+		summarizeBy: sum
+		sourceColumn: absolute_profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column margin_percent
+		dataType: double
+		lineageTag: 8e33fd40-fe92-4773-9f89-7676f2426124
+		summarizeBy: sum
+		sourceColumn: margin_percent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_return
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f803bee2-1776-4a7a-82e9-876426358c28
+		summarizeBy: none
+		sourceColumn: is_return
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_profit
+		dataType: double
+		lineageTag: af2d532b-3ef6-4ff2-954d-f9a9c1cef538
+		summarizeBy: sum
+		sourceColumn: net_profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_daily_sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\John Kent\OneDrive\Documents\Projects\portfolio-pbi\bicycle-company\data-model\fact_daily_sales.csv"),[Delimiter=",", Columns=17, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date_key", Int64.Type}, {"date", type date}, {"product_id", Int64.Type}, {"category", type text}, {"subcategory", type text}, {"tier", type text}, {"segment_id", Int64.Type}, {"promo_id", Int64.Type}, {"units_sold", Int64.Type}, {"avg_selling_price", type number}, {"avg_cost_price", type number}, {"total_revenue", type number}, {"total_cost", type number}, {"absolute_profit", type number}, {"margin_percent", type number}, {"is_return", type logical}, {"net_profit", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

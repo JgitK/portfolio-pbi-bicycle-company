@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "fd9c24f8dcc5428a41cc",
+  "position": {
+    "x": 1280,
+    "y": 40,
+    "z": 2,
+    "height": 130,
+    "width": 600,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "01 - Overview"
+                    }
+                  },
+                  "Property": "Return Profit Loss"
+                }
+              },
+              "queryRef": "01 - Overview.Return Profit Loss",
+              "nativeQueryRef": "Return Profit Loss"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

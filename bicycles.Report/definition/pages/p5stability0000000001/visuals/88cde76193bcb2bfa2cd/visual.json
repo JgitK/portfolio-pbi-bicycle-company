@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "88cde76193bcb2bfa2cd",
+  "position": {
+    "x": 40,
+    "y": 40,
+    "z": 0,
+    "height": 130,
+    "width": 580,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "01 - Overview"
+                    }
+                  },
+                  "Property": "Coefficient of Variation"
+                }
+              },
+              "queryRef": "01 - Overview.Coefficient of Variation",
+              "nativeQueryRef": "Coefficient of Variation"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,42 @@
+table dim_customer_segment
+	lineageTag: aafb1a7a-99a0-44ad-b3d1-3a1d9158cdaf
+
+	column segment_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0cdf1a43-74f0-4fb8-97ab-0c0c8a850ce9
+		summarizeBy: none
+		sourceColumn: segment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment_name
+		dataType: string
+		lineageTag: 9af2055c-1be5-4182-bab4-7e6c2a751297
+		summarizeBy: none
+		sourceColumn: segment_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment_description
+		dataType: string
+		lineageTag: 46e7a97b-cf6b-4ff0-91f6-69e8e3dffbbe
+		summarizeBy: none
+		sourceColumn: segment_description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customer_segment = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\John Kent\OneDrive\Documents\Projects\portfolio-pbi\bicycle-company\data-model\dim_customer_segment.csv"),[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"segment_id", Int64.Type}, {"segment_name", type text}, {"segment_description", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
